@@ -307,19 +307,56 @@
           </div>
         </div>
 
-        <!-- Production Stack Strip -->
-        <div class="mt-12 pt-8 border-t border-zinc-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500 shrink-0" data-i18n="stackLabel">Production Stack</span>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300">Google Flow (Omni 1.2)</span>
-            <span class="px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300">Nano Banana 3</span>
-            <span class="px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300">Kling</span>
-            <span class="px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300">Higgsfield</span>
-            <span class="px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300">ElevenLabs</span>
-            <span class="px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300">CapCut</span>
-            <span class="px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300">FFmpeg</span>
+        <!-- Production Stack -->
+        <section id="production-stack" aria-labelledby="production-stack-title" class="mt-12 scroll-mt-24 border-t border-zinc-900 pt-8">
+          <h3 id="production-stack-title" class="text-xs font-semibold uppercase tracking-[0.18em] accent-text" data-i18n="stackLabel">Production Stack</h3>
+          <div class="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            <div>
+              <h4 class="mb-2.5 text-sm font-medium text-zinc-200" data-i18n="stackCreative">Concept &amp; Scripting</h4>
+              <ul role="list" class="flex flex-wrap gap-2">
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">ChatGPT</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Claude</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Gemini</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="mb-2.5 text-sm font-medium text-zinc-200" data-i18n="stackDesign">Image &amp; Design</h4>
+              <ul role="list" class="flex flex-wrap gap-2">
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Canva</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Figma</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">ChatGPT Images</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Nano Banana 3</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Adobe Firefly</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Adobe Express</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Adobe Lightroom</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">GIMP</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Inkscape</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">ImageMagick</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="mb-2.5 text-sm font-medium text-zinc-200" data-i18n="stackProduction">Video Production</h4>
+              <ul role="list" class="flex flex-wrap gap-2">
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Google Flow (Omni 1.2)</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Runway</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Kling</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Higgsfield</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">fal.ai</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Blender</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="mb-2.5 text-sm font-medium text-zinc-200" data-i18n="stackPost">Editing &amp; Sound</h4>
+              <ul role="list" class="flex flex-wrap gap-2">
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">CapCut</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Kdenlive</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">FFmpeg</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">ElevenLabs</li>
+                <li class="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs text-zinc-300">Adobe Enhance Speech</li>
+              </ul>
+            </div>
           </div>
-        </div>
+        </section>
       </div>
     </section>
 
@@ -910,6 +947,10 @@
         pillar4Title: 'Broadcast Audio Polish',
         pillar4Desc: '3-layer sound design (foley, natural room tone, resonant narration or music) mastered to -14 LUFS for crisp mobile playback.',
         stackLabel: 'Production Stack',
+        stackCreative: 'Concept & Scripting',
+        stackDesign: 'Image & Design',
+        stackProduction: 'Video Production',
+        stackPost: 'Editing & Sound',
         servicesEyebrow: 'Services',
         servicesTitle: "Creative Direction & Production",
         servicesSubtitle: "Standalone films and ongoing creative partnerships for brands and agencies.",
@@ -1009,6 +1050,10 @@
         pillar4Title: 'Studijski nivo zvuka',
         pillar4Desc: '3-slojni dizajn zvuka (foley, prirodni ambijent, naracija ili muzika) masterovan na -14 LUFS za čist zvuk na telefonu.',
         stackLabel: 'Produkcijski alati',
+        stackCreative: 'Koncept i scenario',
+        stackDesign: 'Slika i dizajn',
+        stackProduction: 'Video produkcija',
+        stackPost: 'Montaža i zvuk',
         servicesEyebrow: 'Usluge',
         servicesTitle: "Kreativna režija i produkcija",
         servicesSubtitle: "Pojedinačni filmovi i kontinuirana kreativna saradnja sa brendovima i agencijama.",
