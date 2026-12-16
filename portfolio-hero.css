@@ -1,0 +1,79 @@
+:root { --portfolio-bg: #121311; --portfolio-accent: #d8ed86; }
+body, #top.hero-glow { background: var(--portfolio-bg); }
+.director-hero {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+  padding: clamp(6rem, 9vw, 8.5rem) clamp(1.25rem, 5vw, 4rem) clamp(2.25rem, 5vw, 4.5rem);
+}
+.director-layout {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  isolation: isolate;
+}
+.director-copy { position: relative; z-index: 1; }
+.director-kicker {
+  color: var(--portfolio-accent);
+  font: 600 .72rem/1.5 Inter, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+}
+.director-hero h1 {
+  font-size: clamp(3.5rem, 6.65vw, 6.3rem);
+  line-height: .91;
+  letter-spacing: -.08em;
+  font-weight: 700;
+  margin: .27em 0 .3em;
+}
+.director-hero h1 em {
+  color: var(--portfolio-accent);
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.09em;
+}
+.director-intro { max-width: 33ch; color: #c2c1b7; font-size: clamp(.95rem, 1.4vw, 1.125rem); }
+.director-actions { display: flex; flex-wrap: wrap; gap: .75rem 1.2rem; align-items: center; margin-top: 1.5rem; }
+.director-action {
+  display: inline-flex;
+  gap: .6rem;
+  align-items: center;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border-radius: .25rem;
+  background: var(--portfolio-accent);
+  color: #171a0c;
+  font-weight: 700;
+  font-size: .875rem;
+}
+.director-action:hover { background: #eef9bd; }
+.director-link { color: #e5e2d8; font-size: .875rem; }
+.director-action:focus-visible, .director-link:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.director-portrait {
+  position: relative;
+  width: min(100%, 450px);
+  margin: 0;
+  justify-self: center;
+  min-width: 0;
+}
+.director-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center;
+  mask-image: radial-gradient(ellipse 75% 68% at 54% 42%, #000 41%, #000b 64%, transparent 92%);
+}
+.director-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--portfolio-bg), transparent 25%),
+              linear-gradient(90deg, var(--portfolio-bg), transparent 16%, transparent 87%, var(--portfolio-bg));
+  pointer-events: none;
+}
+#work { padding-top: clamp(1.75rem, 4vw, 3.5rem); }
+@media (max-width: 740px) {
+  .director-layout { grid-template-columns: minmax(0, 1fr); }
+  .director-portrait { width: min(100%, 340px); margin: -10px 0 0; }
+  .director-hero h1 { font-size: clamp(3rem, 10.6vw, 4.75rem); }
+}
