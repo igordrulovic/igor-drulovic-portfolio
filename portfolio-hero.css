@@ -1,4 +1,4 @@
-:root { --portfolio-bg: #121311; --portfolio-accent: #d8ed86; }
+:root { --portfolio-bg: #1b1814; --portfolio-accent: #d8ed86; }
 body, #top.hero-glow { background: var(--portfolio-bg); }
 .director-hero {
   width: min(100%, 1280px);
@@ -9,7 +9,18 @@ body, #top.hero-glow { background: var(--portfolio-bg); }
   display: grid;
   grid-template-columns: 1.12fr 1fr;
   align-items: center;
+  position: relative;
   isolation: isolate;
+}
+.director-layout::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -5rem -3rem -3rem;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 57% at 77% 43%, rgba(181, 130, 82, .32), rgba(120, 76, 43, .23) 47%, transparent 100%),
+    radial-gradient(ellipse 49% 62% at 83% 49%, rgba(125, 91, 62, .23), transparent 100%);
 }
 .director-copy { position: relative; z-index: 1; }
 .director-kicker {
@@ -61,19 +72,18 @@ body, #top.hero-glow { background: var(--portfolio-bg); }
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: center;
-  mask-image: radial-gradient(ellipse 75% 68% at 54% 42%, #000 41%, #000b 64%, transparent 92%);
-}
-.director-portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, var(--portfolio-bg), transparent 25%),
-              linear-gradient(90deg, var(--portfolio-bg), transparent 16%, transparent 87%, var(--portfolio-bg));
-  pointer-events: none;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 19%, #000 81%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 69%, rgba(0, 0, 0, .75) 83%, transparent 100%);
+  mask-composite: intersect;
 }
 #work { padding-top: clamp(1.75rem, 4vw, 3.5rem); }
 @media (max-width: 740px) {
   .director-layout { grid-template-columns: minmax(0, 1fr); }
-  .director-portrait { width: min(100%, 340px); margin: -10px 0 0; }
+  .director-layout::before {
+    inset: 12rem 0 -2rem;
+    background: radial-gradient(ellipse 70% 53% at 50% 61%, rgba(181, 130, 82, .28), rgba(120, 76, 43, .16) 49%, transparent 100%);
+  }
+  .director-portrait { width: min(100%, 340px); margin: 4px 0 0; }
   .director-hero h1 { font-size: clamp(3rem, 10.6vw, 4.75rem); }
 }
