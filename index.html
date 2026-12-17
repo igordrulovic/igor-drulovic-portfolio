@@ -519,10 +519,12 @@
                 <textarea id="inputMessage" name="message" rows="4" required placeholder="Share your website, product, or project brief…" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#d6b98c] transition-colors resize-none"></textarea>
               </div>
 
+              <input type="text" id="inputHoney" name="_honey" tabindex="-1" autocomplete="off" style="display:none" />
+
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white text-zinc-950 text-sm font-semibold hover:bg-[#d6b98c] transition-colors cursor-pointer">
+                <button id="formSubmitBtn" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white text-zinc-950 text-sm font-semibold hover:bg-[#d6b98c] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
                   <i data-lucide="send" class="w-4 h-4"></i>
-                  <span data-i18n="formSubmit">Prepare Inquiry Email</span>
+                  <span id="formSubmitLabel" data-i18n="formSubmit">Send Inquiry</span>
                 </button>
                 <span class="text-xs text-zinc-500" data-i18n="formNote">Replies within 24 hours · CET timezone</span>
               </div>
@@ -534,7 +536,7 @@
                 <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
                 <span id="formSuccessText">Inquiry ready! Click below to send directly via your email app.</span>
               </div>
-              <a id="mailtoActionBtn" href="mailto:drulovicigor@gmail.com" class="px-3.5 py-1.5 rounded-lg bg-emerald-400 text-zinc-950 text-xs font-semibold hover:bg-emerald-300 transition-colors shrink-0 text-center" data-i18n="openEmailBtn">
+              <a id="mailtoActionBtn" href="mailto:drulovicigor@gmail.com" class="hidden px-3.5 py-1.5 rounded-lg bg-emerald-400 text-zinc-950 text-xs font-semibold hover:bg-emerald-300 transition-colors shrink-0 text-center" data-i18n="openEmailBtn">
                 Open Email App
               </a>
             </div>
@@ -1007,9 +1009,11 @@
         formNamePh: 'Alex Morgan',
         formEmailPh: 'alex@brand.com',
         formMessagePh: "Share your website, product, or project brief…",
-        formSubmit: 'Prepare Inquiry Email',
+        formSubmit: 'Send Inquiry',
+        formSending: 'Sending…',
         formNote: 'Replies within 24 hours · CET timezone',
-        formSuccessMsg: 'Inquiry ready! Click the button to send directly via your email app.',
+        formSuccessMsg: "Message sent! I'll reply within 24 hours.",
+        formFallbackMsg: 'Direct send is unavailable right now. Click the button to send via your email app.',
         openEmailBtn: 'Open Email App',
         footerTag: "Visual Artist & Commercial Director",
         modalHighlightsLabel: 'Creative Breakdown',
@@ -1111,9 +1115,11 @@
         formNamePh: 'Marko Petrović',
         formEmailPh: 'marko@brend.rs',
         formMessagePh: 'Pošalji link do sajta, proizvoda ili ukratko opiši projekat…',
-        formSubmit: 'Pripremi email upit',
+        formSubmit: 'Pošalji upit',
+        formSending: 'Šaljem…',
         formNote: 'Odgovor u roku od 24 sata · CET zona',
-        formSuccessMsg: 'Upit je spreman! Klikni na dugme da ga pošalješ kroz svoj email klijent.',
+        formSuccessMsg: 'Upit je poslat! Odgovaram u roku od 24 sata.',
+        formFallbackMsg: 'Direktno slanje trenutno nije dostupno. Klikni na dugme da pošalješ kroz svoj email klijent.',
         openEmailBtn: 'Otvori email',
         footerTag: "Vizuelni umetnik i reditelj reklama",
         modalHighlightsLabel: 'Kreativni detalji',
@@ -1400,24 +1406,68 @@
       document.body.removeChild(ta);
     }
 
-    document.getElementById('contactForm').addEventListener('submit', (e) => {
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const honey = document.getElementById('inputHoney')?.value || '';
+      if (honey) return;
+
       const name = document.getElementById('inputName').value.trim();
       const email = document.getElementById('inputEmail').value.trim();
       const service = document.getElementById('inputService').value;
       const message = document.getElementById('inputMessage').value.trim();
 
-      const subject = encodeURIComponent(`[Portfolio Inquiry] ${service} — ${name}`);
+      const submitBtn = document.getElementById('formSubmitBtn');
+      const submitLabel = document.getElementById('formSubmitLabel');
+      const successBox = document.getElementById('formSuccess');
+      const successText = document.getElementById('formSuccessText');
+      const mailtoBtn = document.getElementById('mailtoActionBtn');
+
+      const subjectRaw = `[Portfolio Inquiry] ${service} — ${name}`;
+      const subject = encodeURIComponent(subjectRaw);
       const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService: ${service}\n\nDetails:\n${message}`);
       const mailtoUrl = `mailto:drulovicigor@gmail.com?subject=${subject}&body=${body}`;
 
-      const successBox = document.getElementById('formSuccess');
-      document.getElementById('formSuccessText').textContent = TRANSLATIONS[currentLang].formSuccessMsg;
-      const mailtoBtn = document.getElementById('mailtoActionBtn');
-      mailtoBtn.href = mailtoUrl;
+      submitBtn.disabled = true;
+      submitLabel.textContent = TRANSLATIONS[currentLang].formSending;
 
-      successBox.classList.remove('hidden');
-      showToast(currentLang === 'sr' ? 'Upit je pripremljen' : 'Inquiry prepared');
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/drulovicigor@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            service,
+            message,
+            _subject: subjectRaw,
+            _template: 'table',
+            _captcha: 'false',
+            _honey: ''
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && (data.success === true || data.success === 'true')) {
+          mailtoBtn.classList.add('hidden');
+          successText.textContent = TRANSLATIONS[currentLang].formSuccessMsg;
+          successBox.classList.remove('hidden');
+          e.target.reset();
+          showToast(currentLang === 'sr' ? 'Upit je poslat' : 'Inquiry sent');
+        } else {
+          throw new Error(data.message || 'Submission failed');
+        }
+      } catch (err) {
+        mailtoBtn.href = mailtoUrl;
+        mailtoBtn.classList.remove('hidden');
+        successText.textContent = TRANSLATIONS[currentLang].formFallbackMsg;
+        successBox.classList.remove('hidden');
+        showToast(currentLang === 'sr' ? 'Koristi dugme za email' : 'Use email fallback');
+      } finally {
+        submitBtn.disabled = false;
+        submitLabel.textContent = TRANSLATIONS[currentLang].formSubmit;
+      }
     });
 
     // Initialize
